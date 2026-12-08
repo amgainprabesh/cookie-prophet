@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T03:42:05.638Z",
+  "updatedAt": "2026-12-08T03:57:42.902Z",
   "cycles": [
     {
       "id": "2026-09-11T08:00:00.000Z",
@@ -8613,8 +8613,30 @@
           }
         }
       ],
-      "resolvedAt": null,
-      "outcomes": null,
+      "resolvedAt": 1796702240757,
+      "outcomes": {
+        "m1": {
+          "outcome": "NO",
+          "evidence": {
+            "open": 187,
+            "close": 187,
+            "at": 1796702240757,
+            "lateMs": 14240757,
+            "source": "api.cookiescan.io/api/markets"
+          }
+        },
+        "m2": {
+          "outcome": "YES",
+          "evidence": {
+            "open": 40968396,
+            "close": 41159534,
+            "minDelta": 156600,
+            "at": 1796702240757,
+            "lateMs": 14240757,
+            "source": "rpc.cookiescan.io getSlot"
+          }
+        }
+      },
       "agent": {
         "id": "prophet-v1",
         "name": "The Prophet",
@@ -8631,6 +8653,82 @@
         },
         "paper": {
           "updatedAt": 1796614925637,
+          "note": "paper only — no funds; positions follow the top pools by liquidity",
+          "positions": [
+            {
+              "pair": "bCOOK/wCOOK",
+              "venue": "COOKIESWAP CPAMM",
+              "marketId": "DmzxJyiCpoW9FC2iimG2fDm24LW5C8YbFtVJGVKrePkc",
+              "liquidityUsd": 280.14663959265147
+            },
+            {
+              "pair": "bCOOK/wCOOK",
+              "venue": "COOKIEBOX DAMM",
+              "marketId": "GHfzn5A59d3uKUz2UrR8mQsA612ZyhTjPhTxNcdAiSUx",
+              "liquidityUsd": 279.1492733364422
+            },
+            {
+              "pair": "COOKHOUSE/wCOOK",
+              "venue": "COOKIEBOX DAMM",
+              "marketId": "DdaR5PnyaLMhFF54RFQAtFNY7LURu58Pw8BRHThE1J5L",
+              "liquidityUsd": 144.99989549774006
+            }
+          ],
+          "decisions": [
+            "opened paper positions in the top-3 pools by liquidity"
+          ]
+        },
+        "committed": null
+      }
+    },
+    {
+      "id": "2026-12-09T00:00:00.000Z",
+      "kind": "daily",
+      "openedAt": 1796702241676,
+      "closesAt": 1796774400000,
+      "open": {
+        "poolCount": 187,
+        "slot": 41159535,
+        "fetchedAt": 1796702241676
+      },
+      "markets": [
+        {
+          "id": "m1",
+          "type": "pool-count-increase",
+          "question": "Will a new pool appear before close?",
+          "rule": "YES if the tracked pool count at close is greater than at open.",
+          "source": "api.cookiescan.io/api/markets",
+          "params": {}
+        },
+        {
+          "id": "m2",
+          "type": "slot-advance",
+          "question": "Will the chain advance 154,600+ slots before close?",
+          "rule": "YES if the slot at close is at least 154,600 higher than at open.",
+          "source": "rpc.cookiescan.io getSlot",
+          "params": {
+            "minDelta": 154600
+          }
+        }
+      ],
+      "resolvedAt": null,
+      "outcomes": null,
+      "agent": {
+        "id": "prophet-v1",
+        "name": "The Prophet",
+        "strategy": "velocity-measurement + base-rate-v1",
+        "picks": {
+          "m2": {
+            "pick": "NO",
+            "reason": "measured 1.95 slots/s over 21s (40 slots) → projects 140,564 vs target 154,600"
+          },
+          "m1": {
+            "pick": "NO",
+            "reason": "new pools appeared in 18/89 resolved cycles — base rate favors NO"
+          }
+        },
+        "paper": {
+          "updatedAt": 1796702262900,
           "note": "paper only — no funds; positions follow the top pools by liquidity",
           "positions": [
             {
