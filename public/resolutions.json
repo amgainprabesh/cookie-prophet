@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T02:02:30.762Z",
+  "updatedAt": "2026-12-30T03:25:03.170Z",
   "cycles": [
     {
       "id": "2026-09-11T08:00:00.000Z",
@@ -10769,8 +10769,30 @@
           }
         }
       ],
-      "resolvedAt": null,
-      "outcomes": null,
+      "resolvedAt": 1798601080546,
+      "outcomes": {
+        "m1": {
+          "outcome": "NO",
+          "evidence": {
+            "open": 187,
+            "close": 187,
+            "at": 1798601080546,
+            "lateMs": 12280546,
+            "source": "api.cookiescan.io/api/markets"
+          }
+        },
+        "m2": {
+          "outcome": "YES",
+          "evidence": {
+            "open": 45742967,
+            "close": 46000971,
+            "minDelta": 169400,
+            "at": 1798601080546,
+            "lateMs": 12280546,
+            "source": "rpc.cookiescan.io getSlot"
+          }
+        }
+      },
       "agent": {
         "id": "prophet-v1",
         "name": "The Prophet",
@@ -10806,6 +10828,82 @@
               "venue": "COOKIEBOX DAMM",
               "marketId": "DdaR5PnyaLMhFF54RFQAtFNY7LURu58Pw8BRHThE1J5L",
               "liquidityUsd": 49.505374012592874
+            }
+          ],
+          "decisions": [
+            "opened paper positions in the top-3 pools by liquidity"
+          ]
+        },
+        "committed": null
+      }
+    },
+    {
+      "id": "2026-12-31T00:00:00.000Z",
+      "kind": "daily",
+      "openedAt": 1798601081744,
+      "closesAt": 1798675200000,
+      "open": {
+        "poolCount": 187,
+        "slot": 46000973,
+        "fetchedAt": 1798601081744
+      },
+      "markets": [
+        {
+          "id": "m1",
+          "type": "pool-count-increase",
+          "question": "Will a new pool appear before close?",
+          "rule": "YES if the tracked pool count at close is greater than at open.",
+          "source": "api.cookiescan.io/api/markets",
+          "params": {}
+        },
+        {
+          "id": "m2",
+          "type": "slot-advance",
+          "question": "Will the chain advance 158,800+ slots before close?",
+          "rule": "YES if the slot at close is at least 158,800 higher than at open.",
+          "source": "rpc.cookiescan.io getSlot",
+          "params": {
+            "minDelta": 158800
+          }
+        }
+      ],
+      "resolvedAt": null,
+      "outcomes": null,
+      "agent": {
+        "id": "prophet-v1",
+        "name": "The Prophet",
+        "strategy": "velocity-measurement + base-rate-v1",
+        "picks": {
+          "m2": {
+            "pick": "YES",
+            "reason": "measured 2.82 slots/s over 21s (58 slots) → projects 209,110 vs target 158,800"
+          },
+          "m1": {
+            "pick": "NO",
+            "reason": "new pools appeared in 18/111 resolved cycles — base rate favors NO"
+          }
+        },
+        "paper": {
+          "updatedAt": 1798601103168,
+          "note": "paper only — no funds; positions follow the top pools by liquidity",
+          "positions": [
+            {
+              "pair": "TRASHCOIN/wCOOK",
+              "venue": "METEORA DAMM",
+              "marketId": "HoKrYgC3Bp7o8iofj1npXPjbgrXzgnbMb7EKKgRkaSTa",
+              "liquidityUsd": 64.5531301453781
+            },
+            {
+              "pair": "GORBAGE/wCOOK",
+              "venue": "COOKIESWAP CPAMM",
+              "marketId": "EcmMuMqbHqtF1HsZHfEWX87HrAVHB2ttPY2ZMUJcxQP9",
+              "liquidityUsd": 55.34093464043804
+            },
+            {
+              "pair": "COOKHOUSE/wCOOK",
+              "venue": "COOKIEBOX DAMM",
+              "marketId": "DdaR5PnyaLMhFF54RFQAtFNY7LURu58Pw8BRHThE1J5L",
+              "liquidityUsd": 46.74148237768146
             }
           ],
           "decisions": [
